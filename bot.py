@@ -19,7 +19,7 @@ def question(msg, bot_id):
     tagged = re.search(tag, msg.content)
     parent = getattr(msg.reference, "resolved", None)
     replying = getattr(getattr(parent, "author", None), "id", None) == bot_id
-    name = re.match(r"^(кашка|kashka)\b[,:!\s]*", msg.content, re.I)
+    name = re.match(r"^(однокая|kashka)\b[,:!\s]*", msg.content, re.I)
     if not (tagged or replying or name):
         return ""
     text = re.sub(tag, "", msg.content)
@@ -109,3 +109,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
