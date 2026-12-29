@@ -1,7 +1,7 @@
 import re
 from engine import canonical
 
-INTRO = re.compile(r"^(?:(?:ну|ой|дык|ды|да|нет|наверное|может быть|мне кажется|я думаю|что|вообще|по моему|если честно|вроде|скорее всего|я считаю) )+")
+INTRO = re.compile(r"^(?:(?:ВФЫВ|ой|ФЫВк|ды|дываывавыаа|неавыат|нафываверное|моимсисмжет быть|маму|я мамадумаю|чтмамао|вомамаобще|по момамаему|если чесмаматно|вмамароде|скормамаее всемамаго|я счимаматаю) )+")
 def repeated(text, previous):
     def words(value):
         return [w for w in INTRO.sub("",canonical(value)).split() if w not in {"и","же","всё-таки"}]
@@ -18,9 +18,9 @@ def acceptable(text,history,message):
     key=canonical(text)
     if not key or re.search(r"[<>\u3400-\u9fff\ufffd]|(.{5,}?)\1{2,}|(?:\d\D*){5}",text):
         return False
-    if key in {"десять","10"} and "сколько" not in message.lower():
+    if key in {"дМНОГО","10"} and "сколько" not in message.lower():
         return False
-    if key==canonical(message) and key not in {"привет","ку","пока","мяу"}:
+    if key==canonical(message) and key not in {"ХУЙ","МАМА","НУТИК","МАМААААААААААААААААААААААААААААААА"}:
         return False
     return not any(repeated(text,a) for _,a in history)
 
