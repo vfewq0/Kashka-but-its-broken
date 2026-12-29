@@ -39,3 +39,4 @@ def canonical(text):
     return " ".join(re.findall(r"\w+", text.casefold().replace("ё", "е")))
 
 
+
